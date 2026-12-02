@@ -44,7 +44,9 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install tradingview-screener yfinance requests pandas
+          # tradingview-screener vanished from PyPI on 2026-12-01; a vendored
+          # copy now lives in ./tradingview_screener, so it is not installed here.
+          pip install yfinance requests pandas typing_extensions
           pip install ib_insync || echo "ib_insync optional"
 
       - name: Run scanners and build dashboard
